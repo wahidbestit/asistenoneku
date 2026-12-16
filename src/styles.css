@@ -1,0 +1,274 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Asisten One design system — "Malam Kota": deep navy night, cyan glow,
+ * warm amber accents and a playful coral. All colors are oklch tokens.
+ */
+
+@theme inline {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-coral: var(--coral);
+  --color-coral-foreground: var(--coral-foreground);
+  --color-success: var(--success);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-spin-slow: spin 6s linear infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.15 0.03 262);
+  --foreground: oklch(0.96 0.01 240);
+  --surface: oklch(0.18 0.035 262);
+  --surface-raised: oklch(0.22 0.04 262);
+  --card: oklch(0.2 0.038 262);
+  --card-foreground: oklch(0.96 0.01 240);
+  --popover: oklch(0.2 0.04 262);
+  --popover-foreground: oklch(0.96 0.01 240);
+  --primary: oklch(0.82 0.13 205);
+  --primary-glow: oklch(0.88 0.15 195);
+  --primary-foreground: oklch(0.18 0.04 250);
+  --secondary: oklch(0.26 0.04 262);
+  --secondary-foreground: oklch(0.94 0.01 240);
+  --muted: oklch(0.24 0.035 262);
+  --muted-foreground: oklch(0.72 0.03 250);
+  --accent: oklch(0.85 0.15 80);
+  --accent-foreground: oklch(0.24 0.05 60);
+  --coral: oklch(0.7 0.19 22);
+  --coral-foreground: oklch(0.98 0.01 20);
+  --success: oklch(0.8 0.17 150);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 20);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.82 0.13 205);
+  --chart-1: oklch(0.82 0.13 205);
+  --chart-2: oklch(0.85 0.15 80);
+  --chart-3: oklch(0.7 0.19 22);
+  --chart-4: oklch(0.8 0.17 150);
+  --chart-5: oklch(0.72 0.03 250);
+  --sidebar: oklch(0.17 0.033 262);
+  --sidebar-foreground: oklch(0.94 0.01 240);
+  --sidebar-primary: oklch(0.82 0.13 205);
+  --sidebar-primary-foreground: oklch(0.18 0.04 250);
+  --sidebar-accent: oklch(0.24 0.04 262);
+  --sidebar-accent-foreground: oklch(0.96 0.01 240);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.82 0.13 205);
+
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-warm: linear-gradient(135deg, var(--accent), var(--coral));
+  --gradient-stage: radial-gradient(
+    ellipse 60% 55% at 50% 42%,
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    transparent 70%
+  );
+  --shadow-glow: 0 0 40px -6px color-mix(in oklab, var(--primary) 60%, transparent);
+  --shadow-warm: 0 8px 28px -8px color-mix(in oklab, var(--accent) 55%, transparent);
+  --shadow-card: 0 18px 50px -20px oklch(0 0 0 / 70%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    position: relative;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .bg-dots {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--foreground) 9%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* --- Corak Motif Tema Asisten One --- */
+  /* 1. Batik Kawung Nusantara */
+  body[data-corak="batik"]::before,
+  [data-corak="batik"] .bg-dots,
+  .corak-pattern-batik {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M0 22 Q11 11 22 0 Q33 11 44 22 Q33 33 22 44 Q11 33 0 22 Z' fill='none' stroke='%233b82f6' stroke-width='1.2' opacity='0.22'/%3E%3Cpath d='M22 0 Q11 11 0 22 Q11 33 22 44 Q33 33 44 22 Q33 11 22 0 Z' fill='none' stroke='%233b82f6' stroke-width='1.2' opacity='0.22'/%3E%3Ccircle cx='22' cy='22' r='2.5' fill='%2360a5fa' opacity='0.3'/%3E%3C/svg%3E");
+    background-size: 34px 34px;
+  }
+
+  /* 2. Grid Blueprint Modern */
+  body[data-corak="grid"]::before,
+  [data-corak="grid"] .bg-dots,
+  .corak-pattern-grid {
+    background-image:
+      linear-gradient(to right, rgba(59, 130, 246, 0.15) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(59, 130, 246, 0.15) 1px, transparent 1px),
+      linear-gradient(to right, rgba(96, 165, 250, 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(96, 165, 250, 0.22) 1px, transparent 1px);
+    background-size: 24px 24px, 24px 24px, 96px 96px, 96px 96px;
+  }
+
+  /* 3. Dot Matrix Halus */
+  body[data-corak="dots"]::before,
+  [data-corak="dots"] .bg-dots,
+  .corak-pattern-dots {
+    background-image: radial-gradient(circle, rgba(96, 165, 250, 0.28) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+  }
+
+  /* 4. Hexagon Isometrik */
+  body[data-corak="geometric"]::before,
+  [data-corak="geometric"] .bg-dots,
+  .corak-pattern-geometric {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0 L28 8.08 L28 24.25 L14 32.33 L0 24.25 L0 8.08 Z M14 48.5 L28 40.42 L28 24.25 M0 24.25 L0 40.42 L14 48.5' fill='none' stroke='%233b82f6' stroke-width='1.2' opacity='0.22'/%3E%3C/svg%3E");
+    background-size: 28px 48.5px;
+  }
+
+  /* 5. Gelombang Kontur Topografi */
+  body[data-corak="waves"]::before,
+  [data-corak="waves"] .bg-dots,
+  .corak-pattern-waves {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cpath d='M0 15 Q15 0 30 15 T60 15 M0 30 Q15 15 30 30 T60 30 M0 0 Q15 -15 30 0 T60 0' fill='none' stroke='%233b82f6' stroke-width='1.2' opacity='0.22'/%3E%3C/svg%3E");
+    background-size: 48px 24px;
+  }
+
+  /* 6. Minimalis Polos */
+  body[data-corak="polos"]::before,
+  [data-corak="polos"] .bg-dots,
+  .corak-pattern-polos {
+    background-image: none;
+  }
+  .bg-stage {
+    background-image: var(--gradient-stage);
+  }
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+  .bg-gradient-warm {
+    background-image: var(--gradient-warm);
+  }
+  .text-gradient-primary {
+    background-image: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-warm {
+    background-image: var(--gradient-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .glass {
+    background-color: color-mix(in oklab, var(--surface) 72%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 1.25rem)); }
+}

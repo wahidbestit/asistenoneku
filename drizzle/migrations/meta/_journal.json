@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794758121902,
+      "tag": "0000_assistant_one_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794760287452,
+      "tag": "0001_chat_media_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794795809064,
+      "tag": "0002_usage_quota_and_model_choice",
+      "breakpoints": true
+    }
+  ]
+}
